@@ -14,6 +14,18 @@ const ctx = new AudioContext();
 let clickBuffer;
 game = document.getElementById("game")
 let form = document.getElementById("form")
+let lastClick = 0;
+const clickTarget = document.getElementById("burger");
+clickTarget.addEventListener('click', (event) => {
+  if (!event.isTrusted) return;
+  const now = performance.now();
+  if (now - lastClick < 75) return;
+  lastClick = now;
+  addburger();
+});
+
+
+
 function showkaikki(){
     game.style.display="block"
     
@@ -99,6 +111,7 @@ if (!saving) {
     saving = true;
     
     }
+
 function addburger(){
     click.currentTime = 0;
     playClick(0.9 + Math.random() * 0.2); // anywhere from 0.9x to 1.1x
@@ -122,6 +135,10 @@ const timeout = (div)=>{
     setTimeout(() =>{
         div.remove()
     },800)
+}
+function registerValidClick() {
+  // Add points, play sound, or trigger animations here
+  addburger()
 }
 function buyshop(item){
     if(zmoney>=shopitems[item-1].price){
@@ -177,7 +194,7 @@ setInterval(() => {
         document.getElementById("i"+shopitems[+i].name).innerHTML = "BPS: " + formatNumber(shopitems[i].power)  +"🍔" + "<br>"+ "Total: "+  formatNumber(shopitems[i].power * shopitems[i].amount)  + "🍔"
         
     }
-    document.getElementById("bps").innerHTML = "BPS: "+ Math.round(bps) 
+    document.getElementById("bps").innerHTML = "BPS: "+ formatNumber(Math.round(bps) ) 
     document.getElementById("bpc").innerHTML = "BPC: "+ Math.round(clickpower) 
 }, 100);
 setInterval(() => {
