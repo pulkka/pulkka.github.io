@@ -59,21 +59,21 @@ document.getElementById("form").addEventListener("submit", function(e) {
       showkaikki();
     });
 let shopitems = [
-    { name: "item1", price: 50, power: 1, amount:0,},
-    { name: "item2", price: 250, power: 3, amount:0,},
-    { name: "item3", price: 1000, power: 8, amount:0,},
-    { name: "item4", price: 4000, power: 20, amount:0,},
-    { name: "item5", price: 15000, power: 50, amount:0,},
-    { name: "item6", price: 50000, power: 120, amount:0,},
-    { name: "item7", price: 160000, power: 300, amount:0,},
-    { name: "item8", price: 500000, power: 750, amount:0,},
-    { name: "item9", price: 1600000, power: 1800, amount:0,},
-    { name: "item10", price: 5000000, power: 4500, amount:0,},
-    { name: "item11", price: 16000000, power: 11000, amount:0,},
-    { name: "item12", price: 50000000, power: 28000, amount:0,},
-    { name: "item13", price: 170000000, power: 70000, amount:0,},
-    { name: "item14", price: 550000000, power: 175000, amount:0,},
-    { name: "item15", price: 1600000000, power: 440000, amount:0,}
+    { name: "item1", price: 50, power: 1, amount: 0 },
+    { name: "item2", price: 250, power: 4, amount: 0 },
+    { name: "item3", price: 1000, power: 16, amount: 0 },
+    { name: "item4", price: 4000, power: 60, amount: 0 },
+    { name: "item5", price: 15000, power: 200, amount: 0 },
+    { name: "item6", price: 50000, power: 600, amount: 0 },
+    { name: "item7", price: 160000, power: 1700, amount: 0 },
+    { name: "item8", price: 500000, power: 4600, amount: 0 },
+    { name: "item9", price: 1600000, power: 13000, amount: 0 },
+    { name: "item10", price: 5000000, power: 37000, amount: 0 },
+    { name: "item11", price: 16000000, power: 105000, amount: 0 },
+    { name: "item12", price: 50000000, power: 290000, amount: 0 },
+    { name: "item13", price: 170000000, power: 880000, amount: 0 },
+    { name: "item14", price: 550000000, power: 2600000, amount: 0 },
+    { name: "item15", price: 1600000000, power: 6600000, amount: 0 }
 ];
 let clickitems =[
     { name:"click1",price:1000, power:1,amount:0},
