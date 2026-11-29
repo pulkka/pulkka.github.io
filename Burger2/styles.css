@@ -322,3 +322,14 @@ body::-webkit-scrollbar {
 #form{
     display: block;
 }
+#nophone{
+    float: left;
+    display: none;
+}
+@media (max-width: 600px) {
+    #game { display: none !important; }
+    #nophone{
+        display: block;
+        font-size: 100px;
+    }
+}
