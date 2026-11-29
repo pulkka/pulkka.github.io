@@ -49,7 +49,10 @@ let shopitems = [
     { name: "item9", price: 1600000, power: 1800, amount:0,},
     { name: "item10", price: 5000000, power: 4500, amount:0,},
     { name: "item11", price: 16000000, power: 11000, amount:0,},
-    { name: "item12", price: 50000000, power: 28000, amount:0,}
+    { name: "item12", price: 50000000, power: 28000, amount:0,},
+    { name: "item13", price: 170000000, power: 70000, amount:0,},
+    { name: "item14", price: 550000000, power: 175000, amount:0,},
+    { name: "item15", price: 1600000000, power: 440000, amount:0,}
 ];
 let clickitems =[
     { name:"click1",price:1000, power:1,amount:0},
@@ -59,24 +62,38 @@ let clickitems =[
 ]
 bps = Number(localStorage.getItem("bps")) || 0;
 clickpower = Number(localStorage.getItem("clickpower")) || 1;
-let savedItems = localStorage.getItem("shopitems");
+const saved = JSON.parse(localStorage.getItem("shopitems") || "[]");
+shopitems.forEach(item => {
+    const s = saved.find(x => x.name === item.name);
+    if (s) {
+        item.amount = s.amount;
+        item.price = item.price * Math.pow(1.2, s.amount); // base price * scaling
+    }
+});
+bps = shopitems.reduce((sum, i) => sum + i.power * i.amount, 0);
 
-if (savedItems) {
-    shopitems = JSON.parse(savedItems);
+const savedClick = JSON.parse(localStorage.getItem("clickitems") || "[]");
+clickitems.forEach(item => {
+    const s = savedClick.find(x => x.name === item.name);
+    if (s) {
+        item.amount = s.amount;
+        item.price = item.price * Math.pow(1.2, s.amount);
+    }
+});
+clickpower = 1 + clickitems.reduce((sum, i) => sum + i.power * i.amount, 0);
+function renderPrices() {
+    for (let i = 0; i < shopitems.length; i++) {
+        document.getElementById(shopitems[i].name).innerHTML =
+            formatNumber(Math.round(shopitems[i].price)) + "🍔";
+    }
+    for (let i = 0; i < clickitems.length; i++) {
+        document.querySelector("#" + clickitems[i].name + " .clickPrice p").innerHTML =
+            formatNumber(Math.round(clickitems[i].price)) + "🍔";
+    }
 }
-let saved2Items = localStorage.getItem("clickitems");
 
-if (saved2Items) {
-    clickitems = JSON.parse(saved2Items);
-}
-for (let i = 0; i < 12; i++) {
-    document.getElementById(shopitems[i].name).innerHTML = formatNumber(Math.round(shopitems[i].price))   +"🍔"
-    console.log(i)
-}
-for (let i = 0; i < clickitems.length; i++) {
-    document.querySelector("#" + clickitems[i].name + " .clickPrice p").innerHTML =
-    formatNumber(Math.round(clickitems[i].price)) + "🍔";
-}
+clickpower = 1 + clickitems.reduce((sum, i) => sum + i.power * i.amount, 0);
+renderPrices();   // <-- add this right after the restore code
 
 if (!saving) {
     saving = true;
@@ -156,8 +173,8 @@ setInterval(() => {
         amount.innerHTML = shopitems[i].amount
         
     }
-    for (let i = 0; i < 12; i++) {
-        document.getElementById("i"+shopitems[+i].name).innerHTML = "BPS: " + shopitems[i].power +"🍔" + "<br>"+ "Total: "+  shopitems[i].power * shopitems[i].amount + "🍔"
+    for (let i = 0; i < 15; i++) {
+        document.getElementById("i"+shopitems[+i].name).innerHTML = "BPS: " + formatNumber(shopitems[i].power)  +"🍔" + "<br>"+ "Total: "+  formatNumber(shopitems[i].power * shopitems[i].amount)  + "🍔"
         
     }
     document.getElementById("bps").innerHTML = "BPS: "+ Math.round(bps) 
@@ -217,7 +234,7 @@ function updateBoard(){
         }
     })();
 }
-setInterval(() =>{updateBoard()},10000)
+setInterval(() =>{updateBoard()},5000)
 function formatNumber(n) {
   if (n < 1000) return Math.floor(n).toString();
 
@@ -264,12 +281,12 @@ async function sendResult() {
       console.error("leaderboard send error", err);
     }
   }
-  setTimeout(sendResult, 10000);       // always reschedule
+  setTimeout(sendResult, 5000);       // always reschedule
 }
 sendResult();
 
 
-async function deleteName(playerName) {
+async function deletename(playerName) {
   if (!playerName) {
     console.warn("deleteName: no name given");
     return false;

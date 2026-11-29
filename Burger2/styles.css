@@ -326,7 +326,7 @@ body::-webkit-scrollbar {
     float: left;
     display: none;
 }
-@media (max-width: 600px) {
+@media (max-width: 1086px) {
     #game { display: none !important; }
     #nophone{
         display: block;
