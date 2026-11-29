@@ -1,6 +1,3 @@
-
-
-
 var burgers = document.getElementById("burgers");
 burgers.innerHTML = "hehee"
 var zmoney = Number(localStorage.getItem("zmoney")) || 0;
@@ -47,22 +44,6 @@ if(name == "NEEEKERI"){
 }
 if (name) {
     showkaikki();
-}
-const RESET_VERSION = "2"; // change this value whenever you want to force another reset
-const KEEP_KEYS = ["name", "playerId"];
-
-if (localStorage.getItem("resetVersion") !== RESET_VERSION) {
-    const kept = {};
-    KEEP_KEYS.forEach(key => {
-        const value = localStorage.getItem(key);
-        if (value !== null) kept[key] = value;
-    });
-
-    localStorage.clear();
-
-    Object.entries(kept).forEach(([key, value]) => localStorage.setItem(key, value));
-    localStorage.setItem("resetVersion", RESET_VERSION);
-    location.reload();
 }
 async function loadSound(url) {
   const res = await fetch(url);
