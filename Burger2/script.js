@@ -313,7 +313,8 @@ sendResult();
 
 
 async function deletename(playerName) {
-  if (!playerName) {
+    let deletablename = playerName.replace(/peli2$/, "");
+  if (!deletablename) {
     console.warn("deleteName: no name given");
     return false;
   }
@@ -322,7 +323,7 @@ async function deletename(playerName) {
     const response = await fetch(API + 'delete', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: playerName })
+      body: JSON.stringify({ name: deletablename })
     });
 
     // Don't assume the body is JSON (errors often aren't)
@@ -335,7 +336,7 @@ async function deletename(playerName) {
       return false;
     }
 
-    console.log("deleted", playerName, body);
+    console.log("deleted", deletablename, body);
     updateBoard();   // refresh the leaderboard right away
     return true;
   } catch (err) {
