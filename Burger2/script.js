@@ -1,3 +1,6 @@
+const RESET_VERSION = "2"; // change this value whenever you want to force another reset
+
+
 var burgers = document.getElementById("burgers");
 burgers.innerHTML = "hehee"
 var zmoney = Number(localStorage.getItem("zmoney")) || 0;
@@ -44,6 +47,16 @@ if(name == "NEEEKERI"){
 }
 if (name) {
     showkaikki();
+}
+if (localStorage.getItem("resetVersion") !== RESET_VERSION) {
+
+    localStorage.clear();
+
+    if (savedName !== null) {
+        localStorage.setItem("name", name);
+    }
+    localStorage.setItem("resetVersion", RESET_VERSION);
+    location.reload();
 }
 async function loadSound(url) {
   const res = await fetch(url);

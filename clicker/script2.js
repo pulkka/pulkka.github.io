@@ -1,3 +1,4 @@
+
 var brsecond = 0
 var borgors = document.getElementById("borgors")
 var brsecc = document.getElementById("brsecc")
