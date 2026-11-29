@@ -1,4 +1,4 @@
-const RESET_VERSION = "2"; // change this value whenever you want to force another reset
+
 
 
 var burgers = document.getElementById("burgers");
@@ -48,13 +48,19 @@ if(name == "NEEEKERI"){
 if (name) {
     showkaikki();
 }
+const RESET_VERSION = "2"; // change this value whenever you want to force another reset
+const KEEP_KEYS = ["name", "playerId"];
+
 if (localStorage.getItem("resetVersion") !== RESET_VERSION) {
+    const kept = {};
+    KEEP_KEYS.forEach(key => {
+        const value = localStorage.getItem(key);
+        if (value !== null) kept[key] = value;
+    });
 
     localStorage.clear();
 
-    if (savedName !== null) {
-        localStorage.setItem("name", name);
-    }
+    Object.entries(kept).forEach(([key, value]) => localStorage.setItem(key, value));
     localStorage.setItem("resetVersion", RESET_VERSION);
     location.reload();
 }
