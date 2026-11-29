@@ -313,7 +313,7 @@ sendResult();
 
 
 async function deletename(playerName) {
-    let deletablename = playerName.replace(/peli2$/, "");
+    let deletablename = playerName + "peli2"
   if (!deletablename) {
     console.warn("deleteName: no name given");
     return false;
