@@ -7,9 +7,36 @@ var burgercontainer = document.getElementById("burgerspace")
 var purchase = new Audio("purchase.wav");
 var cancel = new Audio("cancel.wav");
 var click = new Audio("clicksound1.mp3");
-function numberWithSpaces(x) {
-    return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+let name;
+let saving
+const suffixes = ["", "K", "M", "B", "T", "Qa", "Qi"];
+const ctx = new AudioContext();
+let clickBuffer;
+game = document.getElementById("game")
+let form = document.getElementById("form")
+function showkaikki(){
+    game.style.display="block"
+    
+    form.style.display="none"
+    
+  }
+name = localStorage.getItem("name") || "";
+if (name) {
+    showkaikki();
 }
+async function loadSound(url) {
+  const res = await fetch(url);
+  const data = await res.arrayBuffer();
+  clickBuffer = await ctx.decodeAudioData(data);
+}
+loadSound("clicksound1.mp3")
+document.getElementById("form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      name = document.getElementById("name").value
+      console.log(name)
+      localStorage.setItem("name", name);
+      showkaikki();
+    });
 let shopitems = [
     { name: "item1", price: 50, power: 1, amount:0,},
     { name: "item2", price: 250, power: 3, amount:0,},
@@ -43,19 +70,23 @@ if (saved2Items) {
     clickitems = JSON.parse(saved2Items);
 }
 for (let i = 0; i < 12; i++) {
-  document.getElementById(shopitems[i].name).innerHTML = numberWithSpaces(Math.round(shopitems[i].price))   +"🍔"
-  console.log(i)
+    document.getElementById(shopitems[i].name).innerHTML = formatNumber(Math.round(shopitems[i].price))   +"🍔"
+    console.log(i)
 }
 for (let i = 0; i < clickitems.length; i++) {
     document.querySelector("#" + clickitems[i].name + " .clickPrice p").innerHTML =
-        numberWithSpaces(Math.round(clickitems[i].price)) + "🍔";
+    formatNumber(Math.round(clickitems[i].price)) + "🍔";
 }
 
+if (!saving) {
+    saving = true;
+    
+    }
 function addburger(){
     click.currentTime = 0;
-    click.play();
+    playClick(0.9 + Math.random() * 0.2); // anywhere from 0.9x to 1.1x
     zmoney += clickpower
-    burgers.innerHTML = numberWithSpaces(Math.round(zmoney)) 
+    burgers.innerHTML = formatNumber(Math.round(zmoney)) 
     const x = event.offsetX
     const y = event.offsetY + 40
     const div = document.createElement("div")
@@ -65,7 +96,7 @@ function addburger(){
     div.classList.add("click")
     timeout(div)
     const burger = document.getElementById("burger");
-
+    
     burger.classList.remove("clicked");
     void burger.offsetWidth;
     burger.classList.add("clicked");
@@ -80,14 +111,15 @@ function buyshop(item){
         zmoney -= shopitems[item-1].price
         shopitems[item-1].price = shopitems[item-1].price * 1.2
         bps += shopitems[item-1].power
+        purchase.currentTime=0
         purchase.play()
         shopitems[item-1].amount += 1;
     } else{
         cancel.currentTime=0
         cancel.play()
     }
-    document.getElementById(shopitems[item-1].name).innerHTML = numberWithSpaces( Math.round(shopitems[item-1].price))  + "🍔"
-    burgers.innerHTML = numberWithSpaces(Math.round(zmoney)) 
+    document.getElementById(shopitems[item-1].name).innerHTML = formatNumber( Math.round(shopitems[item-1].price))  + "🍔"
+    burgers.innerHTML = formatNumber(Math.round(zmoney)) 
 }
 function buyclick(item){
     if(zmoney>=clickitems[item-1].price){
@@ -102,24 +134,24 @@ function buyclick(item){
         cancel.play()
     }
     document.querySelector("#" + clickitems[item-1].name + " .clickPrice p").innerHTML =
-    numberWithSpaces(Math.round(clickitems[item-1].price)) + "🍔";
-    burgers.innerHTML = numberWithSpaces(Math.round(zmoney)) 
+    formatNumber(Math.round(clickitems[item-1].price)) + "🍔";
+    burgers.innerHTML = formatNumber(Math.round(zmoney)) 
 }
 setInterval(() => {
     zmoney += bps/10
-    burgers.innerHTML = numberWithSpaces(Math.round(zmoney))
-      
-    }, 100);
+    burgers.innerHTML = formatNumber(Math.round(zmoney))
+    
+}, 100);
 setInterval(() => {
     for (let i = 0; i < shopitems.length; i++) {
         const div = document.getElementById(shopitems[i].name + "div");
         const div2 = div .querySelector('.info')
         div.style.backgroundColor = zmoney >= shopitems[i].price
-            ? "rgb(213, 228, 255)"
-            : "rgb(136, 145, 163)";
+        ? "rgb(213, 228, 255)"
+        : "rgb(136, 145, 163)";
         div2.style.backgroundColor = zmoney >= shopitems[i].price
-            ? "rgb(213, 228, 255)"
-            : "rgb(136, 145, 163)";
+        ? "rgb(213, 228, 255)"
+        : "rgb(136, 145, 163)";
         const amount = div.querySelector('.itemamt')
         amount.innerHTML = shopitems[i].amount
         
@@ -127,7 +159,7 @@ setInterval(() => {
     for (let i = 0; i < 12; i++) {
         document.getElementById("i"+shopitems[+i].name).innerHTML = "BPS: " + shopitems[i].power +"🍔" + "<br>"+ "Total: "+  shopitems[i].power * shopitems[i].amount + "🍔"
         
-        }
+    }
     document.getElementById("bps").innerHTML = "BPS: "+ Math.round(bps) 
     document.getElementById("bpc").innerHTML = "BPC: "+ Math.round(clickpower) 
 }, 100);
@@ -137,16 +169,134 @@ setInterval(() => {
     localStorage.setItem("clickitems", JSON.stringify(clickitems));
     localStorage.setItem("bps",bps)
     localStorage.setItem("clickpower",clickpower)
-    }, 5000);
+}, 5000);
 setInterval(() => {
     for (let i = 0; i < clickitems.length; i++) {
         const div = document.getElementById(clickitems[i].name);
-
+        
         div.style.backgroundColor = zmoney >= clickitems[i].price
-            ? "rgb(213, 228, 255)"
-            : "rgb(136, 145, 163)";
-
+        ? "rgb(213, 228, 255)"
+        : "rgb(136, 145, 163)";
+        
         const amount1 = div.querySelector('.itemamtclick');
         amount1.innerHTML = clickitems[i].amount;
+        
     }
 }, 100);
+
+function drawBoard(results){
+    let pisteet = document.getElementById("pisteet")
+    pisteet.innerHTML = '<tr><th>nimi</th> <br> <th>borgorit</th></tr>';
+    results.forEach(function(result) {
+        console.log("updated"+result.name)
+        if(result.name.endsWith("peli2") ){
+            const nameh = result.name.replace(/peli2$/, "");
+            console.log(result.name + ": " + result.score);
+            let tr = document.createElement("tr")
+            let nametd = document.createElement("td")
+            let pointstd = document.createElement("td")
+            nametd.appendChild(document.createTextNode(nameh))
+            pointstd.innerHTML=formatNumber(result.score)
+            tr.appendChild(nametd)
+            tr.appendChild(pointstd)                
+            pisteet.appendChild(tr)
+            
+        }
+        
+    });
+    
+}
+
+function updateBoard(){
+    
+    (async function() {
+        var response = await fetch('https://wfe6dj7pjl.execute-api.eu-west-1.amazonaws.com/6b56430d-ecd7-444b-b80d-38c30c1b23a4/')
+        if (response.ok) {
+            var results = await response.json();
+            drawBoard(results)
+        }
+    })();
+}
+setInterval(() =>{updateBoard()},10000)
+function formatNumber(n) {
+  if (n < 1000) return Math.floor(n).toString();
+
+  const tier = Math.floor(Math.log10(n) / 3); // 1 = K, 2 = M, ...
+  if (tier >= suffixes.length) return n.toExponential(2); // fall back to 1.23e24
+
+  const scaled = n / Math.pow(1000, tier);
+  return scaled.toFixed(2) + suffixes[tier];
+}
+function playClick(pitch = 1) {
+  if (ctx.state === "suspended") ctx.resume(); // browsers need a user gesture first
+
+  const src = ctx.createBufferSource();
+  src.buffer = clickBuffer;
+  src.playbackRate.value = pitch;
+  src.connect(ctx.destination);
+  src.start();
+}
+
+
+let playerId = localStorage.getItem("playerId");
+if (!playerId) {
+  playerId = crypto.randomUUID();
+  localStorage.setItem("playerId", playerId);
+}
+
+const API = 'https://wfe6dj7pjl.execute-api.eu-west-1.amazonaws.com/6b56430d-ecd7-444b-b80d-38c30c1b23a4/';
+
+async function sendResult() {
+  if (name) {
+    try {
+      const response = await fetch(API + 'add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name + "peli2",          // tag so drawBoard's filter matches
+          score: Math.round(zmoney),
+          id: playerId
+        })
+      });
+      if (response.ok) drawBoard(await response.json());
+      else console.error("leaderboard send failed", response.status);
+    } catch (err) {
+      console.error("leaderboard send error", err);
+    }
+  }
+  setTimeout(sendResult, 10000);       // always reschedule
+}
+sendResult();
+
+
+async function deleteName(playerName) {
+  if (!playerName) {
+    console.warn("deleteName: no name given");
+    return false;
+  }
+
+  try {
+    const response = await fetch(API + 'delete', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: playerName })
+    });
+
+    // Don't assume the body is JSON (errors often aren't)
+    const text = await response.text();
+    let body;
+    try { body = JSON.parse(text); } catch { body = text; }
+
+    if (!response.ok) {
+      console.error("delete failed", response.status, body);
+      return false;
+    }
+
+    console.log("deleted", playerName, body);
+    updateBoard();   // refresh the leaderboard right away
+    return true;
+  } catch (err) {
+    console.error("delete error", err);
+    return false;
+  }
+}

@@ -562,15 +562,22 @@ setInterval(function(){
     let pisteet = document.getElementById("pisteet")
     pisteet.innerHTML = '<tr><th>nimi</th> <br> <th>borgorit</th></tr>';
     results.forEach(function(result) {
-      console.log(result.name + ": " + result.score);
-      let tr = document.createElement("tr")
-      let nametd = document.createElement("td")
-      let pointstd = document.createElement("td")
-      nametd.appendChild(document.createTextNode(result.name))
-      pointstd.innerHTML=hienonna(result.score)
-      tr.appendChild(nametd)
-      tr.appendChild(pointstd)                
-      pisteet.appendChild(tr)
+      if(result.name.endsWith("peli2") ){
+        
+
+      } else{
+        console.log(result.name + ": " + result.score);
+        let tr = document.createElement("tr")
+        let nametd = document.createElement("td")
+        let pointstd = document.createElement("td")
+        nametd.appendChild(document.createTextNode(result.name))
+        pointstd.innerHTML=hienonna(result.score)
+        tr.appendChild(nametd)
+        tr.appendChild(pointstd)                
+        pisteet.appendChild(tr)
+      }
+
+      
     });
     
   }

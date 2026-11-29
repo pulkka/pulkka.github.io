@@ -294,3 +294,25 @@ body::-webkit-scrollbar {
     white-space: nowrap;
     font-size: 15px;
 }
+.leaderboard{
+  bottom: 310px;
+  position: absolute;
+  margin-left: 0%;
+  background-color: rgb(213, 228, 255);
+  border: black 5px solid;
+  font-size: 17px;
+  display: block;
+  height: 400px;
+  overflow-y: scroll;
+  border-radius: 5px;
+  width: 200px;
+  td{
+    width: 90px;
+  }
+}   
+#game{
+    display: none;
+}
+#form{
+    display: block;
+}
