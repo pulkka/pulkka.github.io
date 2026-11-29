@@ -30,9 +30,18 @@ function showkaikki(){
     game.style.display="block"
     
     form.style.display="none"
+    if(name == "NEEEKERI"){
+    deletename(name)
+    localStorage.clear()
+    location.reload()
     
+}
   }
 name = localStorage.getItem("name") || "";
+if(name == "NEEEKERI"){
+    localStorage.clear()
+    location.reload()
+}
 if (name) {
     showkaikki();
 }
