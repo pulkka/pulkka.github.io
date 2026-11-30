@@ -227,25 +227,50 @@ setInterval(() => {
     }
 }, 100);
 
+const giftNames = ["bob", "alice"];
+
+let leaderboard = [];
+const claimed = new Set(JSON.parse(localStorage.getItem("claimedGifts") || "[]"));
+
+
+async function gift(toName, amount) {
+    const target = leaderboard.find(p => p.name === toName);
+    if (!target || !target.id) return console.warn("unknown player");
+    amount = Math.floor(amount);
+    if (amount <= 0 || zmoney < amount) return;
+
+    zmoney -= amount;
+    await fetch(API + 'add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            name: `gift|${target.id}|${amount}|${crypto.randomUUID()}`,
+            score: amount,
+            id: crypto.randomUUID()
+        })
+    });
+}
+
+
+
 function drawBoard(results){
-    let pisteet = document.getElementById("pisteet")
-    pisteet.innerHTML = '<tr><th>nimi</th> <br> <th>borgorit</th></tr>';
-    results.forEach(function(result) {
-        console.log("updated"+result.name)
-        if(result.name.endsWith("peli2") ){
-            const nameh = result.name.replace(/peli2$/, "");
-            console.log(result.name + ": " + result.score);
-            let tr = document.createElement("tr")
-            let nametd = document.createElement("td")
-            let pointstd = document.createElement("td")
-            nametd.appendChild(document.createTextNode(nameh))
-            pointstd.innerHTML=formatNumber(result.score)
-            tr.appendChild(nametd)
-            tr.appendChild(pointstd)                
-            pisteet.appendChild(tr)
-            
-        }
-        
+    claimGifts(results);
+
+    leaderboard = results
+        .filter(r => r.name.endsWith("peli2"))
+        .map(r => ({ name: r.name.replace(/peli2$/, ""), score: r.score }))
+        .sort((a, b) => b.score - a.score);
+
+    const pisteet = document.getElementById("pisteet");
+    pisteet.innerHTML = '<tr><th>nimi</th><th>borgorit</th></tr>';
+    leaderboard.forEach(player => {
+        const tr = document.createElement("tr");
+        const nametd = document.createElement("td");
+        const pointstd = document.createElement("td");
+        nametd.textContent = player.name;
+        pointstd.textContent = formatNumber(player.score);
+        tr.append(nametd, pointstd);
+        pisteet.appendChild(tr);
     });
     
 }
@@ -288,7 +313,28 @@ if (!playerId) {
 }
 
 const API = 'https://wfe6dj7pjl.execute-api.eu-west-1.amazonaws.com/6b56430d-ecd7-444b-b80d-38c30c1b23a4/';
+function claimGifts(results){
+    results.forEach(r =>{
+        if (!r.name.startsWith("gift|")) return;
+        const [, toId, amount] = r.name.split("|");
+        if (toId !== playerId || claimed.has(r.name)) return;
 
+        claimed.add(r.name);
+
+        claimed.add(r.name);
+        localStorage.setItem("claimedGifts", JSON.stringify([...claimed]));
+
+        zmoney += Number(amount);
+        burgers.innerHTML = formatNumber(Math.round(zmoney));
+        purchase.currentTime = 0;
+        purchase.play();
+         fetch(API + 'delete', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: r.name })
+        });
+    } )
+}
 async function sendResult() {
   if (name) {
     try {
