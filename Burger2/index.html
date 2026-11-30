@@ -12,7 +12,30 @@
     <div id="game">
         <div id="burgerspace">
             <p id="burgers">505</p>
-            <img onclick="" id="burger" src="burger2.png" alt="">
+            <img onclick="" id="burger" src="burger2fixed.png" alt="" style="height:230px !important;">
+        </div>
+        <div id="skintoggle"><button onclick="toggleSkin()">Skins</button></div>
+        <div id="skinmenu">
+            <div id="skin1" class="skinitem">
+                <img onclick="buyskin(1)" src="burger2fixed.png" class="skinimg" alt="">
+                <p>Normaali Burger</p>
+                <p>Omistat</p>
+            </div>
+            <div onclick="buyskin(2)" id="skin2" class="skinitem">
+                <img src="burger2fixedglasses.png" class="skinimg" alt="">
+                <p>Cool Burger</p>
+                <p>100000</p>
+            </div>
+            <div onclick="buyskin(3)" id="skin3" class="skinitem">
+                <img src="burger2fixedrich.png" class="skinimg" alt="">
+                <p>Rich Burger</p>
+                <p>1000000000</p>
+            </div>
+            <div onclick="buyskin(4)" id="skin4" class="skinitem">
+                <img src="burger2fixedevil.png" class="skinimg" alt="">
+                <p>Evil Burger</p>
+                <p>1234567890123</p>
+            </div>
         </div>
         <div id="shops">
             <div id="ontopofshop">

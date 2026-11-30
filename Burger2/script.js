@@ -1,5 +1,6 @@
 const RESET_VERSION = "3";
-
+skinmenu = document.getElementById("skinmenu")
+showskinmenu = document.getElementById("skintoggle")
 if (localStorage.getItem("resetVersion") !== RESET_VERSION) {
     const savedName = localStorage.getItem("name"); // use your actual key here
 
@@ -98,13 +99,26 @@ let shopitems = [
     { name: "item24", price: 4000000000000000, power: 30000000000, amount: 0 }
 ];
 
-
+function toggleSkin() {
+    if(skinmenu.style.display=="flex"){
+      skinmenu.style.display="none"
+    }
+    else{
+      skinmenu.style.display="flex"
+    }
+  }
 let clickitems = [
     { name: "click1", price: 500, power: 1, amount: 0 },
     { name: "click2", price: 30000, power: 8, amount: 0 },
     { name: "click3", price: 200000, power: 35, amount: 0 },
     { name: "click4", price: 1000000, power: 120, amount: 0 }
 ];
+let skinitems = [
+    {name: "skin1", price: "Omistat", srce:"burger2fixed"},
+    {name: "skin2", price: 100000,srce:"burger2fixedglasses"},
+    {name: "skin3", price: 1000000000,srce:"burger2fixedrich"},
+    {name: "skin4", price: 100000000000000,srce:"burger2fixedevil"},
+]
 bps = Number(localStorage.getItem("bps")) || 0;
 clickpower = Number(localStorage.getItem("clickpower")) || 1;
 const saved = JSON.parse(localStorage.getItem("shopitems") || "[]");
@@ -149,7 +163,7 @@ function addburger(){
     click.currentTime = 0;
     playClick(0.9 + Math.random() * 0.2); // anywhere from 0.9x to 1.1x
     zmoney += clickpower
-    burgers.innerHTML = Math.round(formatNumber(zmoney)) 
+    burgers.innerHTML = formatNumber(zmoney) 
     const x = event.offsetX
     const y = event.offsetY + 40
     const div = document.createElement("div")
@@ -186,7 +200,7 @@ function buyshop(item){
         cancel.play()
     }
     document.getElementById(shopitems[item-1].name).innerHTML = formatNumber( Math.round(shopitems[item-1].price))  + "🍔"
-    burgers.innerHTML = Math.round(formatNumber(zmoney)) 
+    burgers.innerHTML = formatNumber(zmoney) 
 }
 function buyclick(item){
     if(zmoney>=clickitems[item-1].price){
@@ -202,11 +216,11 @@ function buyclick(item){
     }
     document.querySelector("#" + clickitems[item-1].name + " .clickPrice p").innerHTML =
     formatNumber(Math.round(clickitems[item-1].price)) + "🍔";
-    burgers.innerHTML = Math.round(formatNumber(zmoney)) 
+    burgers.innerHTML = formatNumber(zmoney) 
 }
 setInterval(() => {
     zmoney += bps/10
-    burgers.innerHTML = Math.round(formatNumber(zmoney)) 
+    burgers.innerHTML = formatNumber(zmoney) 
     
 }, 100);
 setInterval(() => {
@@ -270,7 +284,7 @@ async function gift(toName, amount) {
     }
 
     zmoney -= amount;
-    burgers.innerHTML = Math.round(formatNumber(zmoney)) 
+    burgers.innerHTML = formatNumber(zmoney) 
 
     const res = await fetch(API + 'add', {
         method: 'POST',
@@ -356,7 +370,7 @@ function claimGifts(results) {
         localStorage.setItem("claimedGifts", JSON.stringify([...claimed]));
 
         zmoney += Number(amount);
-        burgers.innerHTML = Math.round(formatNumber(zmoney)) 
+        burgers.innerHTML = formatNumber(zmoney) 
         purchase.currentTime = 0;
         purchase.play();
 
@@ -432,5 +446,77 @@ async function clearLeaderboard(lol) {
 
         leaderboard = [];
         updateBoard();
+    }
+}
+setInterval(() => {
+    for (let i = 0; i < skinitems.length; i++) {
+        const div = document.getElementById(skinitems[i].name);
+        const pricep = div.querySelectorAll("p")[1];
+
+        if (skinitems[i].price !== "Omistat") {
+            div.style.backgroundColor = zmoney >= skinitems[i].price
+                ? "rgb(213, 228, 255)"
+                : "rgb(136, 145, 163)";
+
+            pricep.innerHTML = formatNumber(Math.round(skinitems[i].price)) + "🍔";
+        } else {
+            div.style.backgroundColor = "rgb(181, 207, 255)";
+            pricep.innerHTML = "Omistat";
+        }equipSkin(equippedSkin);
+    } 
+}, 100);
+
+function buyskin(item){
+    if(skinitems[i].price != "Omistat"){
+            var burger = document.getElementById("burger");
+            burger.src = skinitems[i].srce
+        } else{
+            if(zmoney>=skinitems[item-1].price){
+        zmoney -= skinitems[item-1].price
+        skinitems[item-1].price = "Omistat"
+        purchase.currentTime=0
+        purchase.play() 
+    } else{
+        cancel.currentTime=0
+        cancel.play()
+    }
+    if(skinitems[i].price != "Omistat"){
+            pricep.innerHTML = formatNumber(Math.round(skinitems[i].price)) + "🍔";
+        } else{
+            pricep.innerHTML = "Omistat"
+        }
+        }
+    
+}
+let equippedSkin = Number(localStorage.getItem("equippedSkin")) || 1;
+
+function equipSkin(item) {
+    const skin = skinitems[item - 1];
+
+    equippedSkin = item;
+    localStorage.setItem("equippedSkin", item);
+
+    document.getElementById("burger").src = skin.srce + ".png";
+}
+
+function buyskin(item) {
+    const skin = skinitems[item - 1];
+
+    if (skin.price === "Omistat") {
+        equipSkin(item);
+        return;
+    }
+
+    if (zmoney >= skin.price) {
+        zmoney -= skin.price;
+        skin.price = "Omistat";
+
+        purchase.currentTime = 0;
+        purchase.play();
+
+        equipSkin(item);
+    } else {
+        cancel.currentTime = 0;
+        cancel.play();
     }
 }
