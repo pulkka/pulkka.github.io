@@ -73,7 +73,10 @@ let shopitems = [
     { name: "item12", price: 50000000, power: 290000, amount: 0 },
     { name: "item13", price: 170000000, power: 880000, amount: 0 },
     { name: "item14", price: 550000000, power: 2600000, amount: 0 },
-    { name: "item15", price: 1600000000, power: 6600000, amount: 0 }
+    { name: "item15", price: 1600000000, power: 6600000, amount: 0 },
+    { name: "item16", price: 4500000000, power: 17000000, amount: 0 },
+    { name: "item17", price: 11000000000, power: 38000000, amount: 0 },
+    { name: "item18", price: 25000000000, power: 79000000, amount: 0 }
 ];
 let clickitems =[
     { name:"click1",price:1000, power:1,amount:0},
