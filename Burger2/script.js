@@ -72,37 +72,38 @@ document.getElementById("form").addEventListener("submit", function(e) {
       showkaikki();
     });
 let shopitems = [
-    { name: "item1", price: 50, power: 1, amount: 0 },
-    { name: "item2", price: 250, power: 3, amount: 0 },
-    { name: "item3", price: 1000, power: 10, amount: 0 },
-    { name: "item4", price: 4000, power: 35, amount: 0 },
-    { name: "item5", price: 15000, power: 110, amount: 0 },
-    { name: "item6", price: 50000, power: 300, amount: 0 },
-    { name: "item7", price: 160000, power: 800, amount: 0 },
-    { name: "item8", price: 500000, power: 2100, amount: 0 },
-    { name: "item9", price: 1600000, power: 5500, amount: 0 },
-    { name: "item10", price: 5000000, power: 14000, amount: 0 },
-    { name: "item11", price: 16000000, power: 35000, amount: 0 },
-    { name: "item12", price: 50000000, power: 85000, amount: 0 },
-    { name: "item13", price: 170000000, power: 210000, amount: 0 },
-    { name: "item14", price: 550000000, power: 500000, amount: 0 },
-    { name: "item15", price: 1600000000, power: 1100000, amount: 0 },
-    { name: "item16", price: 4500000000, power: 2400000, amount: 0 },
-    { name: "item17", price: 11000000000, power: 5000000, amount: 0 },
-    { name: "item18", price: 25000000000, power: 10000000, amount: 0 },
-    { name: "item19", price: 52000000000, power: 19000000, amount: 0 },
-    { name: "item20", price: 100000000000, power: 34000000, amount: 0 },
-    { name: "item21", price: 180000000000, power: 58000000, amount: 0 },
-    { name: "item22", price: 330000000000, power: 95000000, amount: 0 },
-    { name: "item23", price: 590000000000, power: 150000000, amount: 0 },
-    { name: "item24", price: 1050000000000, power: 230000000, amount: 0 }
+    { name: "item1", price: 25, power: 0.1, amount: 0 },
+    { name: "item2", price: 120, power: 0.8, amount: 0 },
+    { name: "item3", price: 1800, power: 6, amount: 0 },
+    { name: "item4", price: 18000, power: 40, amount: 0 },
+    { name: "item5", price: 130000, power: 200, amount: 0 },
+    { name: "item6", price: 1200000, power: 1100, amount: 0 },
+    { name: "item7", price: 30000000, power: 7000, amount: 0 },
+    { name: "item8", price: 280000000, power: 35000, amount: 0 },
+    { name: "item9", price: 4300000000, power: 200000, amount: 0 },
+    { name: "item10", price: 9000000000, power: 500000, amount: 0 },
+    { name: "item11", price: 18000000000, power: 1000000, amount: 0 },
+    { name: "item12", price: 50000000000, power: 2500000, amount: 0 },
+    { name: "item13", price: 150000000000, power: 7000000, amount: 0 },
+    { name: "item14", price: 800000000000, power: 25000000, amount: 0 },
+    { name: "item15", price: 2000000000000, power: 60000000, amount: 0 },
+    { name: "item16", price: 5000000000000, power: 120000000, amount: 0 },
+    { name: "item17", price: 12000000000000, power: 250000000, amount: 0 },
+    { name: "item18", price: 30000000000000, power: 500000000, amount: 0 },
+    { name: "item19", price: 70000000000000, power: 1000000000, amount: 0 },
+    { name: "item20", price: 150000000000000, power: 2000000000, amount: 0 },
+    { name: "item21", price: 350000000000000, power: 4000000000, amount: 0 },
+    { name: "item22", price: 800000000000000, power: 8000000000, amount: 0 },
+    { name: "item23", price: 1800000000000000, power: 15000000000, amount: 0 },
+    { name: "item24", price: 4000000000000000, power: 30000000000, amount: 0 }
 ];
 
+
 let clickitems = [
-    { name: "click1", price: 1000, power: 1, amount: 0 },
-    { name: "click2", price: 50000, power: 12, amount: 0 },
-    { name: "click3", price: 250000, power: 60, amount: 0 },
-    { name: "click4", price: 1250000, power: 250, amount: 0 }
+    { name: "click1", price: 500, power: 1, amount: 0 },
+    { name: "click2", price: 30000, power: 8, amount: 0 },
+    { name: "click3", price: 200000, power: 35, amount: 0 },
+    { name: "click4", price: 1000000, power: 120, amount: 0 }
 ];
 bps = Number(localStorage.getItem("bps")) || 0;
 clickpower = Number(localStorage.getItem("clickpower")) || 1;
@@ -226,7 +227,7 @@ setInterval(() => {
         document.getElementById("i"+shopitems[+i].name).innerHTML = "BPS: " + formatNumber(shopitems[i].power)  +"🍔" + "<br>"+ "Total: "+  formatNumber(shopitems[i].power * shopitems[i].amount)  + "🍔"
         
     }
-    document.getElementById("bps").innerHTML = "BPS: "+ formatNumber(Math.round(bps) ) 
+    document.getElementById("bps").innerHTML = "BPS: "+ formatNumber(bps)
     document.getElementById("bpc").innerHTML = "BPC: "+ Math.round(clickpower) 
 }, 100);
 setInterval(() => {
@@ -319,7 +320,7 @@ function updateBoard(){
 }
 setInterval(() =>{updateBoard()},5000)
 function formatNumber(n) {
-  if (n < 1000) return Math.floor(n).toString();
+  if (n < 1000) return n.toString();
 
   const tier = Math.floor(Math.log10(n) / 3); // 1 = K, 2 = M, ...
   if (tier >= suffixes.length) return n.toExponential(2); // fall back to 1.23e24
