@@ -1,3 +1,16 @@
+const RESET_VERSION = "3";
+
+if (localStorage.getItem("resetVersion") !== RESET_VERSION) {
+    const savedName = localStorage.getItem("name"); // use your actual key here
+
+    localStorage.clear();
+
+    if (savedName !== null) {
+        localStorage.setItem("name", savedName);
+    }
+    localStorage.setItem("resetVersion", RESET_VERSION);
+    location.reload();
+}
 var burgers = document.getElementById("burgers");
 burgers.innerHTML = "hehee"
 var zmoney = Number(localStorage.getItem("zmoney")) || 0;
@@ -60,36 +73,37 @@ document.getElementById("form").addEventListener("submit", function(e) {
     });
 let shopitems = [
     { name: "item1", price: 50, power: 1, amount: 0 },
-    { name: "item2", price: 250, power: 4, amount: 0 },
-    { name: "item3", price: 1000, power: 16, amount: 0 },
-    { name: "item4", price: 4000, power: 60, amount: 0 },
-    { name: "item5", price: 15000, power: 200, amount: 0 },
-    { name: "item6", price: 50000, power: 600, amount: 0 },
-    { name: "item7", price: 160000, power: 1700, amount: 0 },
-    { name: "item8", price: 500000, power: 4600, amount: 0 },
-    { name: "item9", price: 1600000, power: 13000, amount: 0 },
-    { name: "item10", price: 5000000, power: 37000, amount: 0 },
-    { name: "item11", price: 16000000, power: 105000, amount: 0 },
-    { name: "item12", price: 50000000, power: 290000, amount: 0 },
-    { name: "item13", price: 170000000, power: 880000, amount: 0 },
-    { name: "item14", price: 550000000, power: 2600000, amount: 0 },
-    { name: "item15", price: 1600000000, power: 6600000, amount: 0 },
-    { name: "item16", price: 4500000000, power: 17000000, amount: 0 },
-    { name: "item17", price: 11000000000, power: 38000000, amount: 0 },
-    { name: "item18", price: 25000000000, power: 79000000, amount: 0 },
-    { name: "item19", price: 52000000000, power: 160000000, amount: 0 },
-    { name: "item20", price: 100000000000, power: 300000000, amount: 0 },
-    { name: "item21", price: 180000000000, power: 510000000, amount: 0 },
-    { name: "item22", price: 330000000000, power: 900000000, amount: 0 },
-    { name: "item23", price: 590000000000, power: 1600000000, amount: 0 },
-    { name: "item24", price: 1050000000000, power: 2800000000, amount: 0 }
+    { name: "item2", price: 250, power: 3, amount: 0 },
+    { name: "item3", price: 1000, power: 10, amount: 0 },
+    { name: "item4", price: 4000, power: 35, amount: 0 },
+    { name: "item5", price: 15000, power: 110, amount: 0 },
+    { name: "item6", price: 50000, power: 300, amount: 0 },
+    { name: "item7", price: 160000, power: 800, amount: 0 },
+    { name: "item8", price: 500000, power: 2100, amount: 0 },
+    { name: "item9", price: 1600000, power: 5500, amount: 0 },
+    { name: "item10", price: 5000000, power: 14000, amount: 0 },
+    { name: "item11", price: 16000000, power: 35000, amount: 0 },
+    { name: "item12", price: 50000000, power: 85000, amount: 0 },
+    { name: "item13", price: 170000000, power: 210000, amount: 0 },
+    { name: "item14", price: 550000000, power: 500000, amount: 0 },
+    { name: "item15", price: 1600000000, power: 1100000, amount: 0 },
+    { name: "item16", price: 4500000000, power: 2400000, amount: 0 },
+    { name: "item17", price: 11000000000, power: 5000000, amount: 0 },
+    { name: "item18", price: 25000000000, power: 10000000, amount: 0 },
+    { name: "item19", price: 52000000000, power: 19000000, amount: 0 },
+    { name: "item20", price: 100000000000, power: 34000000, amount: 0 },
+    { name: "item21", price: 180000000000, power: 58000000, amount: 0 },
+    { name: "item22", price: 330000000000, power: 95000000, amount: 0 },
+    { name: "item23", price: 590000000000, power: 150000000, amount: 0 },
+    { name: "item24", price: 1050000000000, power: 230000000, amount: 0 }
 ];
-let clickitems =[
-    { name:"click1",price:1000, power:1,amount:0},
-    { name:"click2",price:50000, power:20,amount:0},
-    { name:"click3",price:250000, power:100,amount:0},
-    { name:"click4",price:1250000, power:500,amount:0}
-]
+
+let clickitems = [
+    { name: "click1", price: 1000, power: 1, amount: 0 },
+    { name: "click2", price: 50000, power: 12, amount: 0 },
+    { name: "click3", price: 250000, power: 60, amount: 0 },
+    { name: "click4", price: 1250000, power: 250, amount: 0 }
+];
 bps = Number(localStorage.getItem("bps")) || 0;
 clickpower = Number(localStorage.getItem("clickpower")) || 1;
 const saved = JSON.parse(localStorage.getItem("shopitems") || "[]");
@@ -406,4 +420,16 @@ async function deletename(playerName) {
     console.error("delete error", err);
     return false;
   }
+}
+async function clearLeaderboard(lol) {
+    if (lol == 1) {
+        const names = leaderboard.map(player => player.name);
+
+        for (const playerName of names) {
+            await deletename(playerName);
+        }
+
+        leaderboard = [];
+        updateBoard();
+    }
 }
