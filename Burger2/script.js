@@ -149,7 +149,7 @@ function addburger(){
     click.currentTime = 0;
     playClick(0.9 + Math.random() * 0.2); // anywhere from 0.9x to 1.1x
     zmoney += clickpower
-    burgers.innerHTML = formatNumber(Math.round(zmoney)) 
+    burgers.innerHTML = Math.round(formatNumber(zmoney)) 
     const x = event.offsetX
     const y = event.offsetY + 40
     const div = document.createElement("div")
@@ -186,7 +186,7 @@ function buyshop(item){
         cancel.play()
     }
     document.getElementById(shopitems[item-1].name).innerHTML = formatNumber( Math.round(shopitems[item-1].price))  + "🍔"
-    burgers.innerHTML = formatNumber(Math.round(zmoney)) 
+    burgers.innerHTML = Math.round(formatNumber(zmoney)) 
 }
 function buyclick(item){
     if(zmoney>=clickitems[item-1].price){
@@ -202,11 +202,11 @@ function buyclick(item){
     }
     document.querySelector("#" + clickitems[item-1].name + " .clickPrice p").innerHTML =
     formatNumber(Math.round(clickitems[item-1].price)) + "🍔";
-    burgers.innerHTML = formatNumber(Math.round(zmoney)) 
+    burgers.innerHTML = Math.round(formatNumber(zmoney)) 
 }
 setInterval(() => {
     zmoney += bps/10
-    burgers.innerHTML = formatNumber(Math.round(zmoney))
+    burgers.innerHTML = Math.round(formatNumber(zmoney)) 
     
 }, 100);
 setInterval(() => {
@@ -270,7 +270,7 @@ async function gift(toName, amount) {
     }
 
     zmoney -= amount;
-    burgers.innerHTML = formatNumber(Math.round(zmoney));
+    burgers.innerHTML = Math.round(formatNumber(zmoney)) 
 
     const res = await fetch(API + 'add', {
         method: 'POST',
@@ -356,7 +356,7 @@ function claimGifts(results) {
         localStorage.setItem("claimedGifts", JSON.stringify([...claimed]));
 
         zmoney += Number(amount);
-        burgers.innerHTML = formatNumber(Math.round(zmoney));
+        burgers.innerHTML = Math.round(formatNumber(zmoney)) 
         purchase.currentTime = 0;
         purchase.play();
 
