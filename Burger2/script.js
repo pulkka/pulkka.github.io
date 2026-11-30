@@ -76,7 +76,10 @@ let shopitems = [
     { name: "item15", price: 1600000000, power: 6600000, amount: 0 },
     { name: "item16", price: 4500000000, power: 17000000, amount: 0 },
     { name: "item17", price: 11000000000, power: 38000000, amount: 0 },
-    { name: "item18", price: 25000000000, power: 79000000, amount: 0 }
+    { name: "item18", price: 25000000000, power: 79000000, amount: 0 },
+    { name: "item19", price: 52000000000, power: 160000000, amount: 0 },
+    { name: "item20", price: 100000000000, power: 300000000, amount: 0 },
+    { name: "item21", price: 180000000000, power: 510000000, amount: 0 }
 ];
 let clickitems =[
     { name:"click1",price:1000, power:1,amount:0},
@@ -202,7 +205,7 @@ setInterval(() => {
         amount.innerHTML = shopitems[i].amount
         
     }
-    for (let i = 0; i < 15; i++) {
+    for (let i = 0; i < shopitems.length; i++) {
         document.getElementById("i"+shopitems[+i].name).innerHTML = "BPS: " + formatNumber(shopitems[i].power)  +"🍔" + "<br>"+ "Total: "+  formatNumber(shopitems[i].power * shopitems[i].amount)  + "🍔"
         
     }
