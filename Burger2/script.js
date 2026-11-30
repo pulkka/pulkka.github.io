@@ -320,7 +320,7 @@ function updateBoard(){
 }
 setInterval(() =>{updateBoard()},5000)
 function formatNumber(n) {
-  if (n < 1000) return n.toString();
+ if (n < 1000) return n.toFixed(1);
 
   const tier = Math.floor(Math.log10(n) / 3); // 1 = K, 2 = M, ...
   if (tier >= suffixes.length) return n.toExponential(2); // fall back to 1.23e24
