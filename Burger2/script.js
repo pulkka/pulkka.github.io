@@ -235,22 +235,31 @@ const claimed = new Set(JSON.parse(localStorage.getItem("claimedGifts") || "[]")
 
 async function gift(toName, amount) {
     const target = leaderboard.find(p => p.name === toName);
-    if (!target || !target.id) return console.warn("unknown player");
+    if (!target) {
+        console.warn("no such player on board. board has:", leaderboard.map(p => p.name));
+        return false;
+    }
     amount = Math.floor(amount);
-    if (amount <= 0 || zmoney < amount) return;
+    if (!(amount > 0) || zmoney < amount) {
+        console.warn("not enough burgers");
+        return false;
+    }
 
     zmoney -= amount;
-    await fetch(API + 'add', {
+    burgers.innerHTML = formatNumber(Math.round(zmoney));
+
+    const res = await fetch(API + 'add', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-            name: `gift|${target.id}|${amount}|${crypto.randomUUID()}`,
+            name: `gift|${toName}|${amount}|${crypto.randomUUID()}`,
             score: amount,
             id: crypto.randomUUID()
         })
     });
+    console.log("gift sent, server said", res.status);
+    return true;
 }
-
 
 
 function drawBoard(results){
@@ -313,13 +322,11 @@ if (!playerId) {
 }
 
 const API = 'https://wfe6dj7pjl.execute-api.eu-west-1.amazonaws.com/6b56430d-ecd7-444b-b80d-38c30c1b23a4/';
-function claimGifts(results){
-    results.forEach(r =>{
-        if (!r.name.startsWith("gift|")) return;
-        const [, toId, amount] = r.name.split("|");
-        if (toId !== playerId || claimed.has(r.name)) return;
-
-        claimed.add(r.name);
+function claimGifts(results) {
+    results.forEach(r => {
+        if (!r || typeof r.name !== "string" || !r.name.startsWith("gift|")) return;
+        const [, toName, amount] = r.name.split("|");
+        if (toName !== name || claimed.has(r.name)) return;
 
         claimed.add(r.name);
         localStorage.setItem("claimedGifts", JSON.stringify([...claimed]));
@@ -328,12 +335,13 @@ function claimGifts(results){
         burgers.innerHTML = formatNumber(Math.round(zmoney));
         purchase.currentTime = 0;
         purchase.play();
-         fetch(API + 'delete', {
+
+        fetch(API + 'delete', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ name: r.name })
         });
-    } )
+    });
 }
 async function sendResult() {
   if (name) {
