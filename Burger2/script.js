@@ -258,7 +258,7 @@ function drawBoard(results){
 
     leaderboard = results
         .filter(r => r.name.endsWith("peli2"))
-        .map(r => ({ name: r.name.replace(/peli2$/, ""), score: r.score }))
+        .map(r => ({ name: r.name.replace(/peli2$/, ""), score: r.score, id: r.id }))
         .sort((a, b) => b.score - a.score);
 
     const pisteet = document.getElementById("pisteet");
