@@ -368,3 +368,34 @@ body::-webkit-scrollbar {
     margin: 5px 0;
     text-align: center;
 }
+#gift{
+    cursor: pointer;
+    top: 0;
+    margin-left: 40%;
+    height: 50px;
+    width: 100px;
+    position: absolute;
+    border: black 5px solid;
+    border-radius: 5px;
+    display: flex;
+    img{
+        height:50px;
+    }
+    align-items: center;
+    background-color: #deefff;
+}
+#giftmenu {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color:#deefff;
+    padding: 20px;
+    border-radius: 5px;
+    border: black solid 5px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    z-index: 100;
+}
+#giftmenu input { display: block; margin: 8px 0; width: 200px; }
+#gift { cursor: pointer; }

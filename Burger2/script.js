@@ -12,6 +12,12 @@ if (localStorage.getItem("resetVersion") !== RESET_VERSION) {
     localStorage.setItem("resetVersion", RESET_VERSION);
     location.reload();
 }
+function toggleGift() {
+    const menu = document.getElementById("giftmenu");
+    menu.style.display = menu.style.display === "block" ? "none" : "block";
+    document.getElementById("giftMsg").textContent = "";
+}
+
 var burgers = document.getElementById("burgers");
 burgers.innerHTML = "hehee"
 var zmoney = Number(localStorage.getItem("zmoney")) || 0;
@@ -271,34 +277,45 @@ let leaderboard = [];
 const claimed = new Set(JSON.parse(localStorage.getItem("claimedGifts") || "[]"));
 
 
-async function gift(toName, amount) {
-    const target = leaderboard.find(p => p.name === toName);
-    if (!target) {
-        console.warn("no such player on board. board has:", leaderboard.map(p => p.name));
-        return false;
-    }
-    amount = Math.floor(amount);
-    if (!(amount > 0) || zmoney < amount) {
-        console.warn("not enough burgers");
-        return false;
-    }
+async function sendGift() {
+    const toName = document.getElementById("giftName").value.trim();
+    const amount = Math.floor(Number(document.getElementById("giftAmount").value));
+    const msg = document.getElementById("giftMsg");
 
+    if (!toName) { msg.textContent = "Anna nimi!"; return; }
+    if (!amount || amount < 1) { msg.textContent = "Anna kelvollinen määrä!"; return; }
+    if (toName === name) { msg.textContent = "Et voi lähettää itsellesi!"; return; }
+    if (!leaderboard.some(p => p.name === toName)) { msg.textContent = "Pelaajaa ei löytynyt!"; return; }
+    if (amount > zmoney) { msg.textContent = "Sinulla ei ole tarpeeksi burgereita!"; return; }
+
+    // take the burgers first
     zmoney -= amount;
-    burgers.innerHTML = formatNumber(zmoney) 
+    burgers.innerHTML = formatNumber(zmoney);
 
-    const res = await fetch(API + 'add', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            name: `gift|${toName}|${amount}|${crypto.randomUUID()}`,
-            score: amount,
-            id: crypto.randomUUID()
-        })
-    });
-    console.log("gift sent, server said", res.status);
-    return true;
+    try {
+        const response = await fetch(API + 'add', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                // the random part makes every gift unique, so two identical gifts don't count as one
+                name: `gift|${toName}|${amount}|${crypto.randomUUID()}`,
+                score: amount,
+                id: crypto.randomUUID()
+            })
+        });
+        if (!response.ok) throw new Error("status " + response.status);
+    } catch (err) {
+        console.error("gift send error", err);
+        zmoney += amount;                       // refund
+        burgers.innerHTML = formatNumber(zmoney);
+        msg.textContent = "Lahjan lähetys epäonnistui!";
+        return;
+    }
+
+    toggleGift();
+    document.getElementById("giftName").value = "";
+    document.getElementById("giftAmount").value = "";
 }
-
 
 function drawBoard(results){
     claimGifts(results);

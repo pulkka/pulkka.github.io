@@ -37,6 +37,18 @@
                 <p>1234567890123</p>
             </div>
         </div>
+        <div id="gift" onclick="toggleGift()">
+            <img src="gift-box-icon.png" alt="">
+            <span>Gift</span>
+        </div>
+        <div id="giftmenu">
+    <h3>Lähetä lahja</h3>
+    <input type="text" id="giftName" placeholder="Pelaajan nimi">
+    <input type="number" id="giftAmount" min="1" placeholder="Määrä">
+    <p id="giftMsg"></p>
+    <button onclick="sendGift()">Lähetä</button>
+    <button onclick="toggleGift()">Peruuta</button>
+    </div>
         <div id="shops">
             <div id="ontopofshop">
                 <p id="bps" title="BurgeritPerSekunti" class="power">BPS:</p>
