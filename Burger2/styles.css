@@ -393,7 +393,7 @@ body::-webkit-scrollbar {
     background-color:#deefff;
     padding: 20px;
     border-radius: 5px;
-    border: black solid 5px;
+    border: black solid;
     box-shadow: 0 0 20px rgba(0,0,0,0.5);
     z-index: 100;
 }
