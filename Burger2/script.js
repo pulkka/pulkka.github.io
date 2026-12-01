@@ -1,17 +1,7 @@
-const RESET_VERSION = "3";
+
 skinmenu = document.getElementById("skinmenu")
 showskinmenu = document.getElementById("skintoggle")
-if (localStorage.getItem("resetVersion") !== RESET_VERSION) {
-    const savedName = localStorage.getItem("name"); // use your actual key here
 
-    localStorage.clear();
-
-    if (savedName !== null) {
-        localStorage.setItem("name", savedName);
-    }
-    localStorage.setItem("resetVersion", RESET_VERSION);
-    location.reload();
-}
 function toggleGift() {
     const menu = document.getElementById("giftmenu");
     menu.style.display = menu.style.display === "block" ? "none" : "block";
