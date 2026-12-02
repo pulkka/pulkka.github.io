@@ -72,9 +72,9 @@ function showkaikki(){
   }
 name = localStorage.getItem("name") || "";
 const specialnames = {
-    "TESTING": "https://creator.nightcafe.studio/jobs/8Sgrup3YPoIRWmw4O3XU/8Sgrup3YPoIRWmw4O3XU--0--j0587.jpg",
-    "Leva":    "https://creator.nightcafe.studio/jobs/8Sgrup3YPoIRWmw4O3XU/8Sgrup3YPoIRWmw4O3XU--0--j0587.jpg",
-    "leva2":   "https://creator.nightcafe.studio/jobs/8Sgrup3YPoIRWmw4O3XU/8Sgrup3YPoIRWmw4O3XU--0--j0587.jpg"
+    "TESTING": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/3945280b-ef9e-4558-9b40-5da113f629b5/dlyygje-7e6b15be-7b36-4ded-b5c1-96b417b431fe.png/v1/fill/w_1280,h_721,q_80,strp/1000466245.png-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NzIxIiwicGF0aCI6Ii9mLzM5NDUyODBiLWVmOWUtNDU1OC05YjQwLTVkYTExM2Y2MjliNS9kbHl5Z2plLTdlNmIxNWJlLTdiMzYtNGRlZC1iNWMxLTk2YjQxN2I0MzFmZS5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.rj7WSRixGbktqHqgahDvcZVRDugJOzw6_RnIkxB_1lY",
+    "Leva":    "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/3945280b-ef9e-4558-9b40-5da113f629b5/dlyygje-7e6b15be-7b36-4ded-b5c1-96b417b431fe.png/v1/fill/w_1280,h_721,q_80,strp/1000466245.png-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NzIxIiwicGF0aCI6Ii9mLzM5NDUyODBiLWVmOWUtNDU1OC05YjQwLTVkYTExM2Y2MjliNS9kbHl5Z2plLTdlNmIxNWJlLTdiMzYtNGRlZC1iNWMxLTk2YjQxN2I0MzFmZS5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.rj7WSRixGbktqHqgahDvcZVRDugJOzw6_RnIkxB_1lY",
+    "leva2":   "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/3945280b-ef9e-4558-9b40-5da113f629b5/dlyygje-7e6b15be-7b36-4ded-b5c1-96b417b431fe.png/v1/fill/w_1280,h_721,q_80,strp/1000466245.png-fullview.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NzIxIiwicGF0aCI6Ii9mLzM5NDUyODBiLWVmOWUtNDU1OC05YjQwLTVkYTExM2Y2MjliNS9kbHl5Z2plLTdlNmIxNWJlLTdiMzYtNGRlZC1iNWMxLTk2YjQxN2I0MzFmZS5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.rj7WSRixGbktqHqgahDvcZVRDugJOzw6_RnIkxB_1lY"
 };
 
 
