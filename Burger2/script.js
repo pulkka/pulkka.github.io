@@ -34,13 +34,11 @@ clickTarget.addEventListener('click', (event) => {
   addburger();
 });
 
-
-
 function showkaikki(){
     game.style.display="block"
     
     form.style.display="none"
-    if(name == "NEEEKERI"){
+    if(name == "gayboy"){
     deletename(name)
     localStorage.clear()
     location.reload()
