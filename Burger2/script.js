@@ -56,11 +56,32 @@ function showkaikki(){
     if(name == "gayboy"){
     deletename(name)
     location.reload()
-    
+    applyBackground()
 }
   }
 name = localStorage.getItem("name") || "";
+const specialnames = {
+    "TESTING": "https://creator.nightcafe.studio/jobs/8Sgrup3YPoIRWmw4O3XU/8Sgrup3YPoIRWmw4O3XU--0--j0587.jpg",
+    "Leva":    "https://creator.nightcafe.studio/jobs/8Sgrup3YPoIRWmw4O3XU/8Sgrup3YPoIRWmw4O3XU--0--j0587.jpg",
+    "leva2":   "https://creator.nightcafe.studio/jobs/8Sgrup3YPoIRWmw4O3XU/8Sgrup3YPoIRWmw4O3XU--0--j0587.jpg"
+};
 
+function applyBackground() {
+    const img = specialnames[name];
+    if (!img) return;                       // normal player, keep the stripes
+
+    const root = document.documentElement;
+    root.style.setProperty("background-image", `url("${img}")`, "important");
+    root.style.setProperty("background-size", "cover", "important");
+    root.style.setProperty("background-repeat", "no-repeat", "important");
+    root.style.setProperty("background-position", "center", "important");
+    root.style.setProperty("background-attachment", "fixed", "important");
+}
+if(name == "gayboy"){
+
+    location.reload()
+    
+}
 if (name) {
     showkaikki();
 }
@@ -225,7 +246,7 @@ function buyclick(item){
 setInterval(() => {
     zmoney += bps/10
     burgers.innerHTML = formatNumber(zmoney) 
-    
+    applyBackground()
 }, 100);
 setInterval(() => {
     for (let i = 0; i < shopitems.length; i++) {
