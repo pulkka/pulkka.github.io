@@ -34,16 +34,15 @@ clickTarget.addEventListener('click', (event) => {
   addburger();
 });
 
-function showkaikki(){
-    game.style.display="block"
-    
-    form.style.display="none"
-    if(name == "gayboy"){
-    deletename(name)
-    location.reload()
-    
+async function showkaikki(){
+    game.style.display = "block";
+    form.style.display = "none";
+    if (name == "gayboy") {
+        await deletename(name);
+        localStorage.clear();
+        location.reload();
+    }
 }
-  }
 name = localStorage.getItem("name") || "";
 if(name == "NEEEKERI"){
     localStorage.clear()
