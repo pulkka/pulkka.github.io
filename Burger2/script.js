@@ -40,7 +40,6 @@ function showkaikki(){
     form.style.display="none"
     if(name == "gayboy"){
     deletename(name)
-    localStorage.clear()
     location.reload()
     
 }
