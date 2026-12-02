@@ -31,23 +31,36 @@ clickTarget.addEventListener('click', (event) => {
   const now = performance.now();
   if (now - lastClick < 75) return;
   lastClick = now;
-  addburger();
+  addburger(event.offsetX, event.offsetY + 40);
 });
+document.addEventListener('keydown', (event) => {
+  if (event.code !== "Space") return;
+  if (event.repeat) return;                       // ignore holding the key down
+  if (event.target.tagName === "INPUT") return;   // don't trigger while typing a name/gift
+  if (game.style.display !== "block") return;     // not before the name form is done
+  event.preventDefault();                         // stop the page from scrolling
 
-async function showkaikki(){
-    game.style.display = "block";
-    form.style.display = "none";
-    if (name == "gayboy") {
-        await deletename(name);
-        localStorage.clear();
-        location.reload();
-    }
-}
-name = localStorage.getItem("name") || "";
-if(name == "NEEEKERI"){
-    localStorage.clear()
+  if (!event.isTrusted) return;
+  const now = performance.now();
+  if (now - lastClick < 75) return;
+  lastClick = now;
+
+  // pop the number up near the middle of the burger
+  const b = document.getElementById("burger");
+  addburger(b.offsetWidth / 2, b.offsetHeight / 2 + 40);
+});
+function showkaikki(){
+    game.style.display="block"
+    
+    form.style.display="none"
+    if(name == "gayboy"){
+    deletename(name)
     location.reload()
+    
 }
+  }
+name = localStorage.getItem("name") || "";
+
 if (name) {
     showkaikki();
 }
@@ -151,21 +164,20 @@ if (!saving) {
     
     }
 
-function addburger(){
+function addburger(x, y) {
     click.currentTime = 0;
-    playClick(0.9 + Math.random() * 0.2); // anywhere from 0.9x to 1.1x
-    zmoney += clickpower
-    burgers.innerHTML = formatNumber(zmoney) 
-    const x = event.offsetX
-    const y = event.offsetY + 40
-    const div = document.createElement("div")
+    playClick(0.9 + Math.random() * 0.2);
+    zmoney += clickpower;
+    burgers.innerHTML = formatNumber(zmoney);
+
+    const div = document.createElement("div");
     div.innerHTML = `+${Math.round(clickpower)}`;
     div.style.cssText = `color: black;position: absolute;top: ${y}px;left: ${x + (Math.random() - 0.5) * 50}px;font-size: 20px;pointer-events: none;`;
-    burgercontainer.appendChild(div)
-    div.classList.add("click")
-    timeout(div)
+    burgercontainer.appendChild(div);
+    div.classList.add("click");
+    timeout(div);
+
     const burger = document.getElementById("burger");
-    
     burger.classList.remove("clicked");
     void burger.offsetWidth;
     burger.classList.add("clicked");
