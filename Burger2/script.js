@@ -77,7 +77,7 @@ const specialnames = {
     "discord mod":   "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/3945280b-ef9e-4558-9b40-5da113f629b5/dlu9ugc-e10eab69-5fef-4235-ab32-13d92c9d4b38.png/v1/fill/w_1193,h_670,q_70,strp/fiona_in_casual_day_at_beach_with_shortless_shrek__by_bigbootyfiona_dlu9ugc-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NzE5IiwicGF0aCI6Ii9mLzM5NDUyODBiLWVmOWUtNDU1OC05YjQwLTVkYTExM2Y2MjliNS9kbHU5dWdjLWUxMGVhYjY5LTVmZWYtNDIzNS1hYjMyLTEzZDkyYzlkNGIzOC5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.ARV_SMSYBmyTP_PVnI5Db6ESzyAozWzEhfEdlUZU7w4",
     "Levandoski":   "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/3945280b-ef9e-4558-9b40-5da113f629b5/dlu9ugc-e10eab69-5fef-4235-ab32-13d92c9d4b38.png/v1/fill/w_1193,h_670,q_70,strp/fiona_in_casual_day_at_beach_with_shortless_shrek__by_bigbootyfiona_dlu9ugc-pre.jpg?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9NzE5IiwicGF0aCI6Ii9mLzM5NDUyODBiLWVmOWUtNDU1OC05YjQwLTVkYTExM2Y2MjliNS9kbHU5dWdjLWUxMGVhYjY5LTVmZWYtNDIzNS1hYjMyLTEzZDkyYzlkNGIzOC5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.ARV_SMSYBmyTP_PVnI5Db6ESzyAozWzEhfEdlUZU7w4",
     "gayboy": "https://www.thetimes.com/imageserver/image/74a3729e-4384-403f-b608-73ea94f7c8c3.jpg?strip=all&format=webp&crop=6666px%2C3750px%2C0px%2C0px&resize=2360"    
-};
+};1
 
 
 if(name == "gayboy"){
@@ -252,7 +252,7 @@ setInterval(() => {
     applyBackground()
     if(name == "gayboy"){
     
-    location.reload()
+    console.log("gay get a life bro ur chopped nobody likes u we ALL know u like ur background")
     
 }
 }, 100);
